@@ -1,7 +1,7 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-#define _debug 1
+#define _debug 0
 
 #if _debug == 1
 void logout() {
@@ -36,10 +36,8 @@ struct EDGE {
   }
 
 } edge[maxn];
-vector<pair<int, long long>> adj[maxn];
-/// edge_index - value
 
-long long dp[maxn];
+long long dp[maxn]; /// end at vertex
 
 int main() {
   cin.tie(0)->sync_with_stdio(0);
@@ -58,43 +56,45 @@ int main() {
   cin >> t;
   while (t--) {
     cin >> n >> m;
-    for (int i = 1; i <= n; i++) adj[i].clear();
+    for (int i = 1; i <= n; i++) dp[i] = 0;
 
     for (int i = 1; i <= m; i++) {
       int a, b;
       long long val;
       cin >> a >> b >> val;
-      adj[a].push_back({i, val});
-      adj[b].push_back({i, val});
       edge[i] = {a, b, val, i};
-      dp[i] = val;
     }
 
     sort(edge + 1, edge + m + 1);
-    for (int i = 1; i <= m; i++) {
-      int index = edge[i].index;
-      int a = edge[i].a;
-      int b = edge[i].b;
+    for (int i = 1; i <= m; ) {
 
-      for (const auto& x : adj[a]) {
-        if (x.first == index)
-          continue;
-        if (x.second <= edge[i].val)
-          continue;
-        dp[x.first] = max(dp[x.first], dp[index] + x.second);
+      int j = i;
+      while (j <= m && edge[i].val == edge[j].val)
+        j++;
+
+      vector<pair<int, long long>> task; /// index - value
+      for (int k = i; k < j; k++) {
+        int index = edge[k].index;
+        int a = edge[k].a;
+        int b = edge[k].b;
+        long long val = edge[k].val;
+        if (a == b) {
+          task.push_back({a, dp[a] + val});
+        } else {
+          task.push_back({a, dp[b] + val});
+          task.push_back({b, dp[a] + val});
+        }
       }
 
-      for (const auto& x : adj[b]) {
-        if (x.first == index)
-          continue;
-        if (x.second <= edge[i].val)
-          continue;
-        dp[x.first] = max(dp[x.first], dp[index] + x.second);
+      for (const auto& x : task) {
+        dp[x.first] = max(dp[x.first], x.second);
       }
+
+      i = j;
     }
 
     long long res = 0;
-    for (int i = 1; i <= m; i++) {
+    for (int i = 1; i <= n; i++) {
       res = max(res, dp[i]);
     }
     cout << res << '\n';

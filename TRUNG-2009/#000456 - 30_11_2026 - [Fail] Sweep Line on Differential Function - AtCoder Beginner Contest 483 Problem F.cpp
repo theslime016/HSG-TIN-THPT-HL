@@ -92,7 +92,7 @@ int main() {
     if (start != stop) events.push_back({stop, stop_value});
 
     int next_start = stop + 1; /// f'(b + 1)
-    long long next_start_value = t.b;
+    long long next_start_value = 1LL * t.b * t.cnt;
     events.push_back({next_start, next_start_value});
 
     for (int i = 2 * t.b; i - t.a <= maxn + 1; i += t.b) {

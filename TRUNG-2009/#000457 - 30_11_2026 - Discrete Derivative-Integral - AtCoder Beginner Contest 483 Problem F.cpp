@@ -69,7 +69,7 @@ int main() {
         cnt = 1;
       }
     }
-    if (cnt != 0 && last.second != 1);
+    if (cnt != 0 && last.second != 1)
       task.push_back({last.first, last.second, cnt});
   }
 

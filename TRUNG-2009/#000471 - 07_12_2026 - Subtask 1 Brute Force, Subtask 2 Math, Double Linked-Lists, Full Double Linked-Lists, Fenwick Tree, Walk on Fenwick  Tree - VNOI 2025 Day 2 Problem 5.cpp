@@ -305,7 +305,7 @@ struct FENWICK {
     for (int exp = maxbit; exp >= 0; exp--) {
       int new_pos = pos + (1 << exp);
 
-      if (new_pos > maxnode)
+      if (new_pos >= maxnode)
         continue;
       if (this_cnt + cnt[new_pos] >= req)
         continue;

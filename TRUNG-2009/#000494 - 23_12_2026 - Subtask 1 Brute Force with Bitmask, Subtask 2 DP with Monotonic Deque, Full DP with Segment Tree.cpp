@@ -111,7 +111,7 @@ struct BRUTE {
         if ((mask >> i) & 1) {
           diff[i] = 1;
         }
-        diff[i] += diff[i - 1];
+        if (i > 0) diff[i] += diff[i - 1];
       }
 
       for (int i = 1; i <= m; i++) {
@@ -178,6 +178,7 @@ struct FULL { /// FULL
   void set_value(int index, int l, int r, int qindex, long long val) {
     if (l == qindex && r == qindex) {
       segment[index] = val;
+      lazy[index] = 0;
       return;
     }
 
@@ -211,6 +212,8 @@ struct FULL { /// FULL
   long long fetch(int index, int l, int r, int ql, int qr) {
     if (l > qr || r < ql) return -inf;
     if (l >= ql && r <= qr) return segment[index];
+
+    push_down(index);
 
     int mid = l + ((r - l) >> 1);
     long long left = fetch(index << 1, l, mid, ql, qr);
